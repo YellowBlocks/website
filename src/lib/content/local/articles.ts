@@ -13,6 +13,83 @@ const sander: Author = {
  */
 export const articles: Article[] = [
   {
+    _id: "article.sms-bellen-stoppen-conditional-access",
+    slug: "sms-bellen-stoppen-conditional-access",
+    status: "published",
+    title: "Sms en bellen stoppen op 1 februari: loop je Conditional Access-policies na",
+    excerpt:
+      "Vanaf 1 februari 2027 stopt Microsoft met sms en bellen in Entra. De meeste aandacht gaat naar passkeys. Kijk ook naar je policies, want een passkey helpt niet als een policy hem niet accepteert.",
+    topics: ["Conditional Access", "Microsoft Entra"],
+    author: sander,
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    readingMinutes: 5,
+    relatedSolutions: ["conditional-access-assessment"],
+    seo: {
+      title: "Einde sms-MFA: check Conditional Access",
+      description:
+        "Microsoft stopt vanaf 1 februari 2027 met sms en bellen als inlogmethode. Vijf plekken in Conditional Access waar gebruikers daardoor kunnen vastlopen.",
+    },
+    body: pt(`
+Microsoft stopt vanaf 1 februari 2027 met het versturen van sms-codes en het bellen van gebruikers voor aanmeldingen in Entra. Wie dan alleen sms of bellen als MFA-methode heeft, moet eerst een passkey registreren en kan pas daarna verder. Die melding is niet over te slaan.
+
+Veel organisaties zijn daarom bezig met passkeys. Dat is nodig, maar kijk ook naar Conditional Access. Een gebruiker kan netjes een passkey registreren en daarna alsnog worden geblokkeerd, omdat een policy die passkey niet accepteert.
+
+## Wat er wanneer verandert
+
+- **Sinds 1 september 2026** krijgen gebruikers met sms of bellen automatisch passkeys aangezet. Ze krijgen een herinnering die ze kunnen uitstellen.
+- **Vanaf 1 februari 2027** stoppen sms en bellen voor iedereen, behalve voor Global Administrators en externe gebruikers. Microsoft rolt dit geleidelijk uit en kan niet zeggen op welke dag jouw tenant aan de beurt is.
+- **Vanaf 1 juli 2027** stoppen ze ook voor die twee groepen.
+
+Uitstel is er niet. Wie sms echt nodig heeft, kan een eigen telefonieprovider koppelen via de Microsoft Security Store. Microsoft raadt dat alleen aan als er een vastgelegde reden voor is.
+
+## 1. Policies met een eigen authentication strength
+
+Begin hier. Met een authentication strength bepaal je in een policy welke inlogmethoden goed genoeg zijn. Naast de drie standaardvarianten van Microsoft kun je zelf een combinatie maken.
+
+Staat in zo'n eigen combinatie alleen sms of bellen, dan blokkeert de policy de gebruiker vanaf het moment dat sms voor die gebruiker stopt. Een passkey registreren helpt niet, want de policy vraagt om iets anders. Hetzelfde kan gebeuren als sms naast andere methoden staat en de passkey ontbreekt. De gebruiker heeft dan een van die andere methoden nodig.
+
+De standaardvariant Multifactor authentication accepteert passkeys wel.
+
+## 2. Policies op het registreren van beveiligingsgegevens
+
+Veel organisaties beperken waar gebruikers hun inlogmethoden mogen instellen, bijvoorbeeld alleen op kantoor. Dat is een verstandige maatregel. Alleen gaat zo'n policy voor op de herinnering van Microsoft. Een thuiswerker die niet mag registreren, krijgt de herinnering dus ook niet te zien.
+
+Je denkt dan dat iedereen al maanden wordt gevraagd om een passkey, terwijl een deel van de gebruikers nooit iets heeft gezien. Test ook wat deze gebruikers na 1 februari krijgen als ze thuis een passkey moeten registreren.
+
+Let daarnaast op de eis om phishing-bestendig in te loggen. Een passkey moet geregistreerd zijn voordat je hem kunt gebruiken. Vraag je bij het registreren om een methode die de gebruiker nog niet heeft, dan komt die er niet doorheen. Een Temporary Access Pass kan die eerste stap overbruggen, zolang de policy hem accepteert. De standaardvariant Phishing-resistant MFA doet dat niet.
+
+## 3. Beheerders die hun rol pas activeren als het nodig is
+
+Global Administrators hebben tot 1 juli de tijd, maar alleen zolang hun rol actief is. Wie via Privileged Identity Management in aanmerking komt voor de rol en die nog niet heeft geactiveerd, telt als gewone gebruiker. Voor die beheerders geldt dus 1 februari.
+
+Controleer je noodaccounts apart. Microsoft adviseert daarvoor een passkey of een certificaat, en een test om de 90 dagen. Is die test een tijd geleden, doe hem dan nu.
+
+## 4. Gasten
+
+Externe gebruikers vallen onder de datum van 1 juli. Interne gastaccounts, dus gasten met een account in je eigen tenant, vallen onder 1 februari.
+
+Passkeys voor externe gebruikers zijn er nog niet. Microsoft verwacht die in het eerste kwartaal van 2027. Heb je een policy die gasten om MFA vraagt, zoek dan uit welke methoden zij nu gebruiken. Wacht daarmee niet tot juni.
+
+## 5. Wachtwoord opnieuw instellen
+
+Dit is geen Conditional Access, maar het hoort wel op dezelfde lijst. Sms en bellen stoppen ook voor het zelf opnieuw instellen van een wachtwoord, 50 dagen nadat de uitrol je tenant heeft bereikt. Een passkey is daar geen vervanging, want die werkt alleen om in te loggen. Controleer dus of gebruikers ook een andere herstelmethode hebben, zoals Microsoft Authenticator of een code per e-mail.
+
+## Zo loop je het na
+
+1. Zoek uit wie alleen sms of bellen heeft. Microsoft heeft daar [een script](https://github.com/microsoft/entra-sms-voice-usage-analyzer) voor.
+2. Open elke eigen authentication strength en kijk of er een methode in staat die na 1 februari nog werkt en die je gebruikers ook echt hebben.
+3. Noteer welke policies gelden voor de actie **Register security information**, en voor wie registreren daardoor niet lukt.
+4. Neem uit elke groep één gebruiker, zoals een thuiswerker, een beheerder en een gast, en loop de aanmelding na met de **What If**-tool.
+5. Zet een aangepaste policy eerst in **report-only** en kijk in de aanmeldlogboeken wat het effect zou zijn.
+6. Vertel de helpdesk wat ze moeten doen als een passkey is geregistreerd en iemand er toch niet in komt.
+
+> Controleer per groep gebruikers twee dingen: kan iemand een passkey registreren, en accepteert elke policy die passkey daarna ook?
+
+Die tweede vraag is lastiger dan hij lijkt, omdat meerdere policies tegelijk gelden en een gebruiker aan allemaal moet voldoen. Het [Conditional Access Assessment](/oplossingen/conditional-access-assessment) rekent dat per aanmeldsituatie door, inclusief de uitzonderingen. Lees ook [waarom Conditional Access niet altijd de verwachte bescherming biedt](/inzichten/conditional-access-verwachte-bescherming).
+`),
+  },
+  {
     _id: "article.conditional-access-verwachte-bescherming",
     slug: "conditional-access-verwachte-bescherming",
     status: "published",

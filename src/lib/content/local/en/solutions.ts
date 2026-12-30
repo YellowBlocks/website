@@ -23,7 +23,7 @@ const caAssessment: Solution = {
   primaryCta: { label: "Request a Conditional Access Assessment", href: "/contact?onderwerp=conditional-access-assessment", event: "assessment_cta_clicked" },
   secondaryCta: { label: "Book an intro call", href: "/contact?onderwerp=kennismaking", event: "scheduling_link_clicked" },
   serviceType: "Microsoft Entra Conditional Access assessment",
-  relatedArticles: ["verborgen-risicos-conditional-access-exclusions", "conditional-access-verwachte-bescherming"],
+  relatedArticles: ["sms-bellen-stoppen-conditional-access", "verborgen-risicos-conditional-access-exclusions", "conditional-access-verwachte-bescherming"],
   updatedAt: "2026-11-10",
   seo: {
     title: "Conditional Access Assessment for Microsoft Entra",
