@@ -305,7 +305,7 @@ const privacy: Page = {
   slug: "privacy",
   title: "Privacyverklaring",
   intro: LEGAL_NOTE,
-  updatedAt: "2026-11-01",
+  updatedAt: "2026-12-31",
   seo: { title: "Privacyverklaring", description: "Hoe YellowBlocks omgaat met persoonsgegevens die via deze website worden verwerkt." },
   sections: [
     {
@@ -319,7 +319,7 @@ YellowBlocks (KvK 93533985) is verantwoordelijk voor de verwerking van persoonsg
 
 Als je het contactformulier invult, verwerken we je naam, zakelijk e-mailadres, bedrijfsnaam, het onderwerp en je bericht. We gebruiken deze gegevens alleen om je vraag te beantwoorden en een eventueel vervolg af te stemmen. Grondslag: je verzoek om contact (precontractuele maatregelen) en ons gerechtvaardigd belang om op vragen te reageren.
 
-Het formulier wordt per e-mail afgeleverd via een transactionele e-maildienst. **[Aanvullen: naam van de dienst, vestigingsland en doorgiftegrondslag.]**
+Het formulier wordt per e-mail afgeleverd via Resend (Plus Five Five, Inc.), een e-maildienst in de Verenigde Staten. Resend verwerkt je gegevens in onze opdracht en slaat het bericht en de verzendgegevens op in de Verenigde Staten. Volgens Resend blijven die daar 30 dagen bewaard. Voor deze doorgifte gelden de standaardcontractbepalingen van de Europese Commissie, die onderdeel zijn van de [verwerkersovereenkomst van Resend](https://resend.com/legal/dpa).
 
 We bewaren contactverzoeken niet langer dan nodig, en uiterlijk **[aanvullen: termijn]** na het laatste contact, tenzij er een opdracht uit voortkomt.
 
