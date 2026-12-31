@@ -311,7 +311,7 @@ const privacy: Page = {
   slug: "privacy",
   title: "Privacy statement",
   intro: LEGAL_NOTE,
-  updatedAt: "2026-11-10",
+  updatedAt: "2026-12-31",
   seo: { title: "Privacy statement", description: "How YellowBlocks handles personal data processed through this website." },
   sections: [
     {
@@ -325,7 +325,7 @@ YellowBlocks (Dutch Chamber of Commerce 93533985) is responsible for processing 
 
 When you fill in the contact form, we process your name, work email address, company name, the topic and your message. We only use this data to answer your question and to arrange any follow-up. Legal basis: your request for contact (pre-contractual measures) and our legitimate interest in responding to questions.
 
-The form is delivered by email through a transactional email service. **[To complete: name of the service, country of establishment and transfer basis.]**
+The form is delivered by email through Resend (Plus Five Five, Inc.), an email service in the United States. Resend processes your data on our behalf and stores the message and delivery data in the United States. According to Resend, that data is kept there for 30 days. This transfer is covered by the European Commission's standard contractual clauses, which are part of [Resend's data processing agreement](https://resend.com/legal/dpa).
 
 We keep contact requests no longer than necessary, and at most **[to complete: period]** after the last contact, unless an engagement follows.
 
